@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aakash JEE/NEET | ₹4k–₹5k Product Strategy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 380px;
+            }
+        }
+        .kpi-card {
+            background-color: #ffffff;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 1rem;
+            top: 1.25rem;
+            bottom: -1.25rem;
+            width: 2px;
+            background-color: #3357FF; 
+        }
+        .timeline-item:last-child::before {
+            display: none;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 0.5rem;
+            top: 1.25rem;
+            height: 1rem;
+            width: 1rem;
+            background-color: white;
+            border: 2px solid #3357FF;
+            border-radius: 9999px;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-blue-700">Aakash Strategic Brief</h1>
+            <p class="text-xl font-semibold text-gray-700">Project: Unlocking the ₹5k Opportunity</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <section id="market-map" class="mb-12">
+            <h2 class="text-3xl font-extrabold text-center mb-2">The Market Landscape: A Burgeoning Opportunity</h2>
+            <p class="text-center text-lg text-gray-600 mb-8 max-w-3xl mx-auto">The Indian EdTech market for JEE/NEET preparation has a highly price-sensitive segment within the ₹3,000–₹7,000 band. Our focus is the ₹4k-₹5k sweet spot, a significant and underserved portion of the total addressable market.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-bold text-center mb-4">Market Segmentation (₹4k–₹5k Band)</h3>
+                    <div class="chart-container">
+                        <canvas id="marketSegmentationChart"></canvas>
+                    </div>
+                    <p class="text-center mt-4 text-gray-600">Droppers represent the largest segment, seeking focused, high-value tools for their final attempt. Class XII students are next, balancing board exams and competitive prep.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-bold text-center mb-4">Key Student Jobs-To-Be-Done (JTBD)</h3>
+                    <div class="chart-container h-96">
+                        <canvas id="jtbdChart"></canvas>
+                    </div>
+                    <p class="text-center mt-4 text-gray-600">Students in this price range prioritize efficient revision and robust test preparation over comprehensive teaching, indicating a need for asset-based, performance-focused products.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="competitors" class="mb-12 bg-white p-6 rounded-lg shadow-lg">
+            <h2 class="text-3xl font-extrabold text-center mb-2">The Competitive Battleground</h2>
+            <p class="text-center text-lg text-gray-600 mb-8 max-w-3xl mx-auto">The market is crowded, but analysis reveals a clear opportunity. Most competitors either offer low-feature products at a low price or bundle unnecessary features that inflate costs. Aakash can win by offering high-utility features at the target price point.</p>
+            <h3 class="text-xl font-bold text-center mb-4">Feature Density vs. Effective Price Analysis</h3>
+            <div class="chart-container md:col-span-2 h-[450px] max-w-4xl">
+                 <canvas id="competitorBubbleChart"></canvas>
+            </div>
+            <p class="text-center mt-4 text-gray-600">The chart above visualizes the market gap. The top-right quadrant (high features, high price) is well-served. The bottom-left (low features, low price) is crowded. The opportunity lies in the top-left: delivering high-value features like deep analytics and structured revision within the ₹4k-₹5k band.</p>
+        </section>
+
+        <section id="skus" class="mb-12">
+            <h2 class="text-3xl font-extrabold text-center mb-2">Proposed Product SKUs: The Winning Trio</h2>
+            <p class="text-center text-lg text-gray-600 mb-8 max-w-3xl mx-auto">Leveraging existing Aakash assets, we propose three distinct SKUs designed to meet the core JTBDs of our target audience with surgical precision, creating a clear "Good-Better-Best" ladder.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="kpi-card p-6 border-2 border-orange-400">
+                    <div class="text-5xl mb-4">📊</div>
+                    <h3 class="text-2xl font-bold mb-2">Test & Analytics Pack</h3>
+                    <p class="font-semibold text-orange-500 mb-4">Price: ₹3,999</p>
+                    <ul class="text-left space-y-2 text-gray-600">
+                        <li>✅ Part & Full Mock Tests</li>
+                        <li>✅ 10-Year PYQ Drills</li>
+                        <li>✅ Deep Error Analysis</li>
+                        <li>✅ National Rank Predictor</li>
+                        <li>✅ 90-Day Validity</li>
+                    </ul>
+                </div>
+                <div class="kpi-card p-6 border-2 border-blue-500 transform md:scale-105">
+                    <div class="text-5xl mb-4">🚀</div>
+                    <h3 class="text-2xl font-bold mb-2">Revision Sprint Pack</h3>
+                     <p class="font-semibold text-blue-600 mb-4">Price: ₹4,499 (Recommended)</p>
+                    <ul class="text-left space-y-2 text-gray-600">
+                        <li>✅ All Test Pack Features</li>
+                        <li>✅ 8-Week Structured Plan</li>
+                        <li>✅ Key Lecture Video Snippets</li>
+                        <li>✅ Chapter Checkpoint Tests</li>
+                        <li>✅ 120-Day Validity</li>
+                    </ul>
+                </div>
+                <div class="kpi-card p-6 border-2 border-green-500">
+                    <div class="text-5xl mb-4">💬</div>
+                    <h3 class="text-2xl font-bold mb-2">Doubt & Mentor Lite</h3>
+                    <p class="font-semibold text-green-600 mb-4">Price: ₹4,999</p>
+                    <ul class="text-left space-y-2 text-gray-600">
+                        <li>✅ All Revision Sprint Features</li>
+                        <li>✅ 5 Daily Doubt Slots</li>
+                        <li>✅ Weekly Mentor Huddles</li>
+                        <li>✅ SOS Windows Pre-Mocks</li>
+                        <li>✅ Full Year Validity</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <section id="gtm" class="mb-12 bg-white p-6 rounded-lg shadow-lg">
+                <h2 class="text-3xl font-extrabold text-center mb-8">90-Day Go-To-Market Launch Plan</h2>
+                <div class="relative pl-8">
+                    <div class="timeline-item relative pb-10">
+                        <div class="timeline-dot"></div>
+                        <h4 class="text-lg font-bold">Phase 1: Pre-Launch (Days 1-30)</h4>
+                        <p class="text-gray-600">Build internal momentum and prime the audience. Focus on Center cross-sells, setting up WhatsApp funnels, and finalizing creator collaborations in regional languages.</p>
+                    </div>
+                    <div class="timeline-item relative pb-10">
+                        <div class="timeline-dot"></div>
+                        <h4 class="text-lg font-bold">Phase 2: Launch (Days 31-60)</h4>
+                        <p class="text-gray-600">Execute a multi-channel launch. Deploy MyAakash App push notifications, launch landing pages with early-bird offers, and roll out email sequences and YouTube short scripts.</p>
+                    </div>
+                    <div class="timeline-item relative pb-10">
+                        <div class="timeline-dot"></div>
+                        <h4 class="text-lg font-bold">Phase 3: Optimization (Days 61-90)</h4>
+                        <p class="text-gray-600">Analyze initial data to optimize campaigns. Focus on refining ad creatives, monitoring the KPI tree from impressions to NPS, and activating school partnership programs.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="economics" class="mb-12 bg-white p-6 rounded-lg shadow-lg">
+                <h2 class="text-3xl font-extrabold text-center mb-2">Target Unit Economics</h2>
+                <p class="text-center text-lg text-gray-600 mb-8">The proposed SKUs are designed for high profitability by leveraging existing digital assets, ensuring a sustainable and scalable business model.</p>
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="kpi-card p-4">
+                        <p class="text-3xl font-bold text-green-500">≥65%</p>
+                        <p class="text-gray-600 font-medium">Gross Margin Target</p>
+                    </div>
+                    <div class="kpi-card p-4">
+                        <p class="text-3xl font-bold text-orange-500">&lt; ₹800</p>
+                        <p class="text-gray-600 font-medium">Target Blended CAC</p>
+                    </div>
+                </div>
+                 <h3 class="text-xl font-bold text-center mb-4">SKU Profitability Profile</h3>
+                 <div class="chart-container" style="height: 280px;">
+                    <canvas id="profitabilityChart"></canvas>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="container mx-auto px-6 py-4 text-center">
+            <p>&copy; 2025 Aakash Educational Services Limited. All Rights Reserved.</p>
+            <p class="text-sm text-gray-400">Confidential - For Internal Strategic Planning Only.</p>
+        </div>
+    </footer>
+    
+    <script>
+        function wrapLabels(label) {
+            if (typeof label === 'string' && label.length > 16) {
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > 16) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            }
+            return label;
+        }
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+        
+        const COLORS = {
+            blue: '#3357FF',
+            green: '#33FF57',
+            orange: '#FF5733',
+            pink: '#FF33A1',
+            yellow: '#F1C40F',
+            lightGray: '#E5E7EB',
+            darkGray: '#4B5563'
+        };
+
+        const marketSegmentationData = {
+            labels: ['Dropper Segment', 'Class XII', 'Class XI'],
+            datasets: [{
+                label: 'Market Segment Share',
+                data: [45, 35, 20],
+                backgroundColor: [COLORS.blue, COLORS.orange, COLORS.green],
+                borderColor: '#ffffff',
+                borderWidth: 2,
+                hoverOffset: 4
+            }]
+        };
+        new Chart(document.getElementById('marketSegmentationChart'), {
+            type: 'doughnut',
+            data: marketSegmentationData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: { callbacks: { title: tooltipTitleCallback } }
+                }
+            }
+        });
+
+        const jtbdData = {
+            labels: ['Quick Revision', 'Test-Prep Only', 'PYQ Mastery', 'Doubt-Solving', 'Analytics & Mentor', 'Crash Courses'].map(wrapLabels),
+            datasets: [{
+                label: 'Importance Score',
+                data: [88, 85, 75, 60, 55, 40],
+                backgroundColor: [COLORS.blue, COLORS.blue, COLORS.orange, COLORS.orange, COLORS.green, COLORS.green],
+                borderColor: COLORS.darkGray,
+                borderWidth: 1
+            }]
+        };
+        new Chart(document.getElementById('jtbdChart'), {
+            type: 'bar',
+            data: jtbdData,
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: { callbacks: { title: tooltipTitleCallback } }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Relative Importance' }
+                    }
+                }
+            }
+        });
+        
+        const competitorData = {
+          datasets: [{
+            label: 'PhysicsWallah',
+            data: [{ x: 3500, y: 7, r: 15 }],
+            backgroundColor: 'rgba(255, 87, 51, 0.7)'
+          }, {
+            label: 'Allen Digital',
+            data: [{ x: 6000, y: 8, r: 20 }],
+            backgroundColor: 'rgba(51, 255, 87, 0.7)'
+          }, {
+            label: 'Unacademy Lite',
+            data: [{ x: 4500, y: 6, r: 18 }],
+            backgroundColor: 'rgba(51, 87, 255, 0.7)'
+          }, {
+            label: 'Vedantu Test Series',
+            data: [{ x: 3000, y: 5, r: 12 }],
+            backgroundColor: 'rgba(255, 51, 161, 0.7)'
+          }, {
+            label: 'Byju\'s Mini',
+            data: [{ x: 7000, y: 7, r: 10 }],
+            backgroundColor: 'rgba(241, 196, 15, 0.7)'
+          }, {
+            label: 'Aakash Opportunity',
+            data: [{ x: 4500, y: 9, r: 25 }],
+            backgroundColor: 'rgba(255, 0, 0, 0.8)'
+          }]
+        };
+        new Chart(document.getElementById('competitorBubbleChart'), {
+          type: 'bubble',
+          data: competitorData,
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'top' },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    let label = context.dataset.label || '';
+                    if (label) {
+                      label += ': ';
+                    }
+                    label += `Price: ₹${context.raw.x}, Features: ${context.raw.y}/10, UX: ${context.raw.r/5}/5`;
+                    return label;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                title: { display: true, text: 'Effective Price (₹)' }
+              },
+              y: {
+                title: { display: true, text: 'Feature Score (out of 10)' }
+              }
+            }
+          }
+        });
+        
+        const profitabilityData = {
+            labels: ['Test Pack', 'Revision Sprint', 'Mentor Lite'],
+            datasets: [
+                {
+                    label: 'COGS',
+                    data: [1200, 1400, 1600],
+                    backgroundColor: COLORS.orange,
+                },
+                {
+                    label: 'Price',
+                    data: [3999, 4499, 4999],
+                    backgroundColor: COLORS.green,
+                }
+            ]
+        };
+        new Chart(document.getElementById('profitabilityChart'), {
+            type: 'bar',
+            data: profitabilityData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: { callbacks: { title: tooltipTitleCallback } }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '₹' + value;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
